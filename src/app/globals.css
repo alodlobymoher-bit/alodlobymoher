@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Alo Dlo Signature Palette (anchored by signature Electric Cerise Magenta & Obsidian Ink) */
+  --bg-ivory: #fbf8f6;
+  --bg-cream: #f4ece8;
+  --bg-blush: #fcebf4;
+  --bg-surface: #ffffff;
+  --bg-obsidian: #110c0f;
+  --bg-obsidian-soft: #1d151a;
+
+  /* Signature Brand Magenta (sampled from glossy ALO DLO bag packaging) */
+  --brand-magenta: #e6007a;
+  --brand-magenta-deep: #be0065;
+  --brand-magenta-soft: #ff5cae;
+  --brand-magenta-tint: rgba(230, 0, 122, 0.08);
+  --brand-magenta-border: rgba(230, 0, 122, 0.28);
+
+  /* Champagne Gold Accent for Jewellery & Editorial Hairlines */
+  --accent-gold: #b89158;
+  --accent-gold-soft: #e6d5b8;
+
+  /* Typography Ink Tokens */
+  --ink-primary: #140f12;
+  --ink-secondary: #584b52;
+  --ink-muted: #8a7b83;
+  --ink-on-dark: #faf6f8;
+  --ink-on-magenta: #ffffff;
+
+  /* Borders, Radii & Shadows */
+  --border-hairline: rgba(20, 15, 18, 0.1);
+  --border-strong: rgba(20, 15, 18, 0.22);
+  --radius-sharp: 0px;
+  --radius-pill: 999px;
+  --shadow-editorial: 0 24px 60px -24px rgba(17, 12, 15, 0.16);
+  --shadow-magenta: 0 18px 42px -18px rgba(230, 0, 122, 0.38);
+
+  /* Layout Rhythm */
+  --container-max: 1400px;
+  --header-height: 76px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial), var(--font-sans), sans-serif;
+  }
+
+  ::selection {
+    background-color: var(--brand-magenta);
+    color: #ffffff;
+  }
+}
+
+/* Marquee Ticker Animation (inspired by House of Reine editorial ribbon) */
+@keyframes alodlo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: alodlo-marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle Editorial Fade Up */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes reelSlowPan {
+  0% {
+    transform: scale(1) translateY(0%);
+  }
+  50% {
+    transform: scale(1.07) translateY(-1.5%);
+  }
+  100% {
+    transform: scale(1) translateY(0%);
+  }
+}
+
+.animate-reel-pan {
+  animation: reelSlowPan 11s ease-in-out infinite;
+}
+
+/* Custom thin scrollbars inside drawers */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(20, 15, 18, 0.18);
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-magenta);
+}
