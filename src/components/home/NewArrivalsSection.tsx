@@ -32,7 +32,7 @@ export function NewArrivalsSection({ products }: NewArrivalsSectionProps) {
   }, [activeTab, products]);
 
   return (
-    <section className="py-16 sm:py-22 bg-white border-t border-[var(--border-hairline)]">
+    <section className="py-16 sm:py-22 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)]">
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8 space-y-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2">

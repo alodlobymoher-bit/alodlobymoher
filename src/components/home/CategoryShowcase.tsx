@@ -47,7 +47,7 @@ export function CategoryShowcase({ categories }: CategoryShowcaseProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-[#110C0F]/85 via-[#110C0F]/20 to-transparent" />
 
               {/* Top Right Tag */}
-              <span className="absolute top-4 right-4 bg-white/90 text-[var(--ink-primary)] px-3 py-1 text-[10px] tracking-[0.2em] uppercase font-medium">
+              <span className="absolute top-4 right-4 bg-[var(--bg-surface)]/90 text-[var(--ink-primary)] px-3 py-1 text-[10px] tracking-[0.2em] uppercase font-medium">
                 {cat.itemCountLabel}
               </span>
 

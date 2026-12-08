@@ -82,7 +82,7 @@ export function SearchModal() {
               key={tag}
               type="button"
               onClick={() => setQuery(tag)}
-              className="px-3 py-1 text-xs border border-[var(--border-hairline)] bg-white hover:border-[var(--brand-magenta)] hover:text-[var(--brand-magenta)] transition-colors cursor-pointer"
+              className="px-3 py-1 text-xs border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--brand-magenta)] hover:text-[var(--brand-magenta)] transition-colors cursor-pointer"
             >
               {tag}
             </button>
@@ -116,7 +116,7 @@ export function SearchModal() {
                   key={item.id}
                   href={`/product/${item.slug}`}
                   onClick={closeSearch}
-                  className="flex items-center gap-3.5 p-2.5 bg-white border border-[var(--border-hairline)] hover:border-[var(--brand-magenta)] transition-colors group"
+                  className="flex items-center gap-3.5 p-2.5 bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--brand-magenta)] transition-colors group"
                 >
                   <div className="relative w-16 h-20 bg-[var(--bg-cream)] shrink-0 overflow-hidden">
                     {item.images[0] && (

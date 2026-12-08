@@ -76,7 +76,7 @@ export function CartDrawer() {
       {/* Slide-over Panel */}
       <div className="relative z-10 w-full max-w-md bg-[var(--bg-ivory)] h-full flex flex-col shadow-2xl border-l border-[var(--border-hairline)]">
         {/* Top Bar */}
-        <div className="px-6 py-4 border-b border-[var(--border-hairline)] flex items-center justify-between bg-white">
+        <div className="px-6 py-4 border-b border-[var(--border-hairline)] flex items-center justify-between bg-[var(--bg-surface)]">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-4.5 h-4.5 text-[var(--brand-magenta)]" />
             <h2 className="font-display text-xl text-[var(--ink-primary)]">
@@ -232,7 +232,7 @@ export function CartDrawer() {
                       </div>
 
                       <div className="flex items-center justify-between pt-2">
-                        <div className="inline-flex items-center border border-[var(--border-hairline)] bg-white">
+                        <div className="inline-flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
                           <button
                             type="button"
                             onClick={() => updateCartQuantity(line.cartItemId, -1)}
@@ -297,7 +297,7 @@ export function CartDrawer() {
                     setGiftOptions((prev) => ({ ...prev, giftNote: e.target.value }))
                   }
                   placeholder="Optional handwritten gift card message..."
-                  className="w-full bg-white border border-[var(--border-hairline)] px-3 py-2 text-xs focus:outline-none focus:border-[var(--brand-magenta)]"
+                  className="w-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-3 py-2 text-xs focus:outline-none focus:border-[var(--brand-magenta)]"
                 />
               </div>
 
@@ -311,7 +311,7 @@ export function CartDrawer() {
                       value={promoInput}
                       onChange={(e) => setPromoInput(e.target.value)}
                       placeholder="Atelier Code (e.g. ALODLO10)"
-                      className="w-full bg-white border border-[var(--border-hairline)] pl-9 pr-3 py-2 text-xs uppercase tracking-wider focus:outline-none focus:border-[var(--brand-magenta)]"
+                      className="w-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] pl-9 pr-3 py-2 text-xs uppercase tracking-wider focus:outline-none focus:border-[var(--brand-magenta)]"
                     />
                   </div>
                   <button
@@ -347,7 +347,7 @@ export function CartDrawer() {
 
         {/* Drawer Footer Totals & Checkout */}
         {summary.lines.length > 0 && !orderCompletedRef && (
-          <div className="p-6 border-t border-[var(--border-hairline)] bg-white space-y-4">
+          <div className="p-6 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] space-y-4">
             <div className="space-y-1.5 text-xs">
               <div className="flex justify-between text-[var(--ink-secondary)]">
                 <span>Subtotal</span>

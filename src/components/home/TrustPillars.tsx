@@ -47,7 +47,7 @@ export function TrustPillars() {
             return (
               <div
                 key={pillar.title}
-                className="bg-white p-7 border border-[var(--border-hairline)] hover:border-[var(--brand-magenta)] transition-colors space-y-3"
+                className="bg-[var(--bg-surface)] p-7 border border-[var(--border-hairline)] hover:border-[var(--brand-magenta)] transition-colors space-y-3"
               >
                 <div className="w-11 h-11 bg-[var(--bg-blush)] text-[var(--brand-magenta)] flex items-center justify-center">
                   <Icon className="w-5 h-5" />

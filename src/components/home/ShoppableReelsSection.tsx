@@ -60,7 +60,7 @@ export function ShoppableReelsSection({ reels, allProducts }: ShoppableReelsSect
     : [];
 
   return (
-    <section className="py-16 sm:py-22 bg-[var(--bg-blush)]/45 border-t border-[var(--border-hairline)]">
+    <section className="py-16 sm:py-22 bg-[var(--bg-cream)] border-t border-[var(--border-hairline)]">
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8 space-y-10">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -152,7 +152,7 @@ export function ShoppableReelsSection({ reels, allProducts }: ShoppableReelsSect
 
                 {/* Bottom Pinned Shoppable Product Pill */}
                 {featuredProduct && (
-                  <div className="absolute bottom-2.5 inset-x-2.5 z-10 bg-white/95 backdrop-blur-md p-2 flex items-center gap-2.5 shadow-md">
+                  <div className="absolute bottom-2.5 inset-x-2.5 z-10 bg-[var(--bg-surface)]/95 backdrop-blur-md p-2 flex items-center gap-2.5 shadow-md">
                     <Link
                       href={`/product/${featuredProduct.slug}`}
                       className="relative w-10 h-12 bg-[var(--bg-cream)] shrink-0 overflow-hidden"
@@ -240,7 +240,7 @@ export function ShoppableReelsSection({ reels, allProducts }: ShoppableReelsSect
                       className={`h-1 flex-1 transition-colors cursor-pointer ${
                         fIdx <= frameIndex
                           ? 'bg-[var(--brand-magenta)]'
-                          : 'bg-white/30'
+                          : 'bg-[var(--bg-surface)]/30'
                       }`}
                     />
                   ))}
@@ -329,7 +329,7 @@ export function ShoppableReelsSection({ reels, allProducts }: ShoppableReelsSect
                     return (
                       <div
                         key={item.id}
-                        className="flex items-center gap-3.5 p-3 bg-white border border-[var(--border-hairline)] hover:border-[var(--brand-magenta)] transition-colors"
+                        className="flex items-center gap-3.5 p-3 bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--brand-magenta)] transition-colors"
                       >
                         <Link
                           href={`/product/${item.slug}`}

@@ -77,7 +77,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           )}
           {discountPct && (
-            <span className="px-2 py-0.5 text-[9px] tracking-[0.16em] uppercase bg-white/95 text-[var(--ink-primary)] font-medium">
+            <span className="px-2 py-0.5 text-[9px] tracking-[0.16em] uppercase bg-[var(--bg-surface)]/95 text-[var(--ink-primary)] font-medium">
               Save {discountPct}%
             </span>
           )}
@@ -91,7 +91,7 @@ export function ProductCard({ product }: ProductCardProps) {
           className={`absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full backdrop-blur-sm transition-all cursor-pointer ${
             wishlisted
               ? 'bg-[var(--brand-magenta)] text-white'
-              : 'bg-white/85 text-[var(--ink-primary)] hover:bg-[var(--brand-magenta)] hover:text-white'
+              : 'bg-[var(--bg-surface)]/85 text-[var(--ink-primary)] hover:bg-[var(--brand-magenta)] hover:text-white'
           }`}
         >
           <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />
@@ -111,7 +111,7 @@ export function ProductCard({ product }: ProductCardProps) {
             type="button"
             onClick={() => openQuickView(product)}
             aria-label={`Quick view ${product.title}`}
-            className="bg-white hover:bg-[var(--bg-blush)] text-[var(--ink-primary)] p-2.5 transition-colors cursor-pointer"
+            className="bg-[var(--bg-surface)] hover:bg-[var(--bg-blush)] text-[var(--ink-primary)] p-2.5 transition-colors cursor-pointer"
           >
             <Eye className="w-4 h-4" />
           </button>

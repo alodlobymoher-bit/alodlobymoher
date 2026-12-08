@@ -56,7 +56,7 @@ export function QuickViewModal() {
           type="button"
           onClick={closeQuickView}
           aria-label="Close quick view"
-          className="absolute top-4 right-4 z-20 w-9 h-9 bg-white/90 hover:bg-[var(--brand-magenta)] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-20 w-9 h-9 bg-[var(--bg-surface)]/90 hover:bg-[var(--brand-magenta)] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-4.5 h-4.5" />
         </button>
@@ -80,7 +80,7 @@ export function QuickViewModal() {
             )}
           </div>
           {quickViewProduct.images.length > 1 && (
-            <div className="flex gap-2 p-3 bg-white border-t border-[var(--border-hairline)]">
+            <div className="flex gap-2 p-3 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)]">
               {quickViewProduct.images.map((img, i) => (
                 <button
                   key={img.id}
@@ -161,7 +161,7 @@ export function QuickViewModal() {
                       className={`px-3.5 py-2 text-xs border transition-all inline-flex items-center gap-2 cursor-pointer ${
                         selected
                           ? 'border-[var(--brand-magenta)] bg-[var(--bg-blush)] text-[var(--ink-primary)] font-semibold'
-                          : 'border-[var(--border-hairline)] bg-white text-[var(--ink-secondary)] hover:border-[var(--ink-primary)]'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--ink-primary)]'
                       }`}
                     >
                       <span
@@ -207,7 +207,7 @@ export function QuickViewModal() {
                 className={`px-4 border transition-colors cursor-pointer ${
                   wishlisted
                     ? 'border-[var(--brand-magenta)] bg-[var(--brand-magenta)] text-white'
-                    : 'border-[var(--border-strong)] bg-white hover:border-[var(--brand-magenta)]'
+                    : 'border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--brand-magenta)]'
                 }`}
               >
                 <Heart className={`w-4 h-4 ${wishlisted ? 'fill-current' : ''}`} />

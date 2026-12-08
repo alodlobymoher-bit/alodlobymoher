@@ -32,7 +32,7 @@ export default function WishlistPage() {
         </div>
 
         {savedProducts.length === 0 ? (
-          <div className="bg-white border border-[var(--border-hairline)] py-20 px-6 text-center space-y-4">
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] py-20 px-6 text-center space-y-4">
             <div className="w-14 h-14 mx-auto bg-[var(--bg-blush)] text-[var(--brand-magenta)] rounded-full flex items-center justify-center">
               <Heart className="w-6 h-6" />
             </div>

@@ -147,7 +147,7 @@ export function ShopCatalogClient({ products, categories }: ShopCatalogClientPro
       </div>
 
       {/* Interactive Filter Toolbar */}
-      <div className="bg-white border-b border-[var(--border-hairline)] sticky top-[106px] z-30">
+      <div className="bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] sticky top-[106px] z-30">
         <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8 py-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Category Tabs */}
@@ -221,7 +221,7 @@ export function ShopCatalogClient({ products, categories }: ShopCatalogClientPro
                   className={`px-3 py-1 text-[11px] rounded-full border transition-colors cursor-pointer ${
                     selectedCollection.toLowerCase() === chip.toLowerCase()
                       ? 'bg-[var(--bg-obsidian)] border-[var(--bg-obsidian)] text-white'
-                      : 'bg-white border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:border-[var(--brand-magenta)]'
+                      : 'bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--ink-secondary)] hover:border-[var(--brand-magenta)]'
                   }`}
                 >
                   {chip}
@@ -275,7 +275,7 @@ export function ShopCatalogClient({ products, categories }: ShopCatalogClientPro
       {/* Product Grid */}
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8 py-12 sm:py-16">
         {filteredProducts.length === 0 ? (
-          <div className="py-20 text-center space-y-4 bg-white border border-[var(--border-hairline)] p-8">
+          <div className="py-20 text-center space-y-4 bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-8">
             <h2 className="font-display text-3xl text-[var(--ink-primary)]">
               No Atelier Matches Found
             </h2>

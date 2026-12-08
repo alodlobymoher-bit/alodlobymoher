@@ -57,7 +57,7 @@ export function AsSeenOnSection({ looks, allProducts }: AsSeenOnSectionProps) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#110C0F]/85 via-black/10 to-transparent" />
 
-              <span className="absolute top-3 right-3 bg-white/90 group-hover:bg-[var(--brand-magenta)] group-hover:text-white text-[var(--ink-primary)] px-2.5 py-1 text-[9px] tracking-[0.2em] uppercase font-semibold transition-colors">
+              <span className="absolute top-3 right-3 bg-[var(--bg-surface)]/90 group-hover:bg-[var(--brand-magenta)] group-hover:text-white text-[var(--ink-primary)] px-2.5 py-1 text-[9px] tracking-[0.2em] uppercase font-semibold transition-colors">
                 Shop Look
               </span>
 
@@ -90,7 +90,7 @@ export function AsSeenOnSection({ looks, allProducts }: AsSeenOnSectionProps) {
               type="button"
               onClick={() => setSelectedLook(null)}
               aria-label="Close shop the look modal"
-              className="absolute top-3 right-3 z-20 w-9 h-9 bg-white flex items-center justify-center hover:bg-[var(--brand-magenta)] hover:text-white transition-colors cursor-pointer"
+              className="absolute top-3 right-3 z-20 w-9 h-9 bg-[var(--bg-surface)] flex items-center justify-center hover:bg-[var(--brand-magenta)] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4.5 h-4.5" />
             </button>
@@ -130,7 +130,7 @@ export function AsSeenOnSection({ looks, allProducts }: AsSeenOnSectionProps) {
                   return (
                     <div
                       key={item.id}
-                      className="flex items-center gap-3.5 p-3 bg-white border border-[var(--border-hairline)]"
+                      className="flex items-center gap-3.5 p-3 bg-[var(--bg-surface)] border border-[var(--border-hairline)]"
                     >
                       <Link
                         href={`/product/${item.slug}`}

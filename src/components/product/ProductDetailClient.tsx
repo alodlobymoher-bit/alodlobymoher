@@ -75,7 +75,7 @@ export function ProductDetailClient({
   return (
     <div className="bg-[var(--bg-ivory)] min-h-screen">
       {/* Breadcrumb */}
-      <div className="border-b border-[var(--border-hairline)] bg-white">
+      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
         <nav
           aria-label="Breadcrumb"
           className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8 py-3.5 flex items-center gap-2 text-xs text-[var(--ink-muted)]"
@@ -117,7 +117,7 @@ export function ProductDetailClient({
                 </span>
               )}
               {discountPct && (
-                <span className="absolute top-4 right-4 bg-white/95 text-[var(--ink-primary)] px-3 py-1 text-[10px] tracking-[0.18em] uppercase font-semibold">
+                <span className="absolute top-4 right-4 bg-[var(--bg-surface)]/95 text-[var(--ink-primary)] px-3 py-1 text-[10px] tracking-[0.18em] uppercase font-semibold">
                   Save {discountPct}%
                 </span>
               )}
@@ -210,7 +210,7 @@ export function ProductDetailClient({
                       className={`px-4 py-2.5 text-xs border transition-all inline-flex items-center gap-2 cursor-pointer ${
                         selected
                           ? 'border-[var(--brand-magenta)] bg-[var(--bg-blush)] text-[var(--ink-primary)] font-semibold'
-                          : 'border-[var(--border-hairline)] bg-white text-[var(--ink-secondary)] hover:border-[var(--ink-primary)]'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--ink-primary)]'
                       }`}
                     >
                       <span
@@ -226,7 +226,7 @@ export function ProductDetailClient({
 
             {/* Quantity + Add to Bag */}
             <div className="flex flex-wrap sm:flex-nowrap gap-3 pt-1">
-              <div className="inline-flex items-center border border-[var(--border-strong)] bg-white">
+              <div className="inline-flex items-center border border-[var(--border-strong)] bg-[var(--bg-surface)]">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -262,7 +262,7 @@ export function ProductDetailClient({
                 className={`px-4 border transition-colors cursor-pointer ${
                   wishlisted
                     ? 'border-[var(--brand-magenta)] bg-[var(--brand-magenta)] text-white'
-                    : 'border-[var(--border-strong)] bg-white hover:border-[var(--brand-magenta)]'
+                    : 'border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--brand-magenta)]'
                 }`}
               >
                 <Heart className={`w-4.5 h-4.5 ${wishlisted ? 'fill-current' : ''}`} />
@@ -270,7 +270,7 @@ export function ProductDetailClient({
             </div>
 
             {/* Luxury Assurance Strip */}
-            <div className="grid grid-cols-3 gap-2 border border-[var(--border-hairline)] bg-white p-4 text-center text-[11px] text-[var(--ink-secondary)]">
+            <div className="grid grid-cols-3 gap-2 border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 text-center text-[11px] text-[var(--ink-secondary)]">
               <div className="space-y-1">
                 <Gift className="w-4 h-4 text-[var(--brand-magenta)] mx-auto" />
                 <p>Signature Cerise Bag</p>
@@ -329,7 +329,7 @@ export function ProductDetailClient({
                     return (
                       <div
                         key={pair.id}
-                        className="flex items-center gap-3 bg-white p-2.5 border border-[var(--border-hairline)]"
+                        className="flex items-center gap-3 bg-[var(--bg-surface)] p-2.5 border border-[var(--border-hairline)]"
                       >
                         <Link
                           href={`/product/${pair.slug}`}

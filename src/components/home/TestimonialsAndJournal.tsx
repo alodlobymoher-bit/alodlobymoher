@@ -8,7 +8,7 @@ interface TestimonialsSectionProps {
 
 export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
   return (
-    <section className="py-16 sm:py-20 bg-white border-t border-[var(--border-hairline)]">
+    <section className="py-16 sm:py-20 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)]">
       <div className="mx-auto max-w-[var(--container-max)] px-4 sm:px-8 space-y-10">
         <div className="text-center space-y-2">
           <p className="font-editorial text-[11px] tracking-[0.28em] uppercase text-[var(--brand-magenta)]">

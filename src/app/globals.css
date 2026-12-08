@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Alo Dlo Signature Palette (anchored by signature Electric Cerise Magenta & Obsidian Ink) */
-  --bg-ivory: #fbf8f6;
-  --bg-cream: #f4ece8;
-  --bg-blush: #fcebf4;
-  --bg-surface: #ffffff;
+  /* Core Alo Dlo Baby-Pink & Couture Rose Palette (anchored by Electric Cerise Magenta & Obsidian Ink) */
+  --bg-ivory: #fdecf3;
+  --bg-cream: #f9d8e7;
+  --bg-blush: #fad0e4;
+  --bg-surface: #fff4f8;
   --bg-obsidian: #110c0f;
   --bg-obsidian-soft: #1d151a;
 
@@ -28,7 +28,7 @@
   --ink-on-magenta: #ffffff;
 
   /* Borders, Radii & Shadows */
-  --border-hairline: rgba(20, 15, 18, 0.1);
+  --border-hairline: rgba(145, 22, 86, 0.14);
   --border-strong: rgba(20, 15, 18, 0.22);
   --radius-sharp: 0px;
   --radius-pill: 999px;

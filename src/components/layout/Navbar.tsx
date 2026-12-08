@@ -285,7 +285,7 @@ export function Navbar() {
                           key={occ}
                           href={`/shop?collection=${encodeURIComponent(occ)}`}
                           onClick={() => setActiveMega(null)}
-                          className="px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase border border-[var(--border-hairline)] hover:border-[var(--brand-magenta)] hover:text-[var(--brand-magenta)] transition-colors bg-white"
+                          className="px-3 py-1.5 text-[11px] tracking-[0.12em] uppercase border border-[var(--border-hairline)] hover:border-[var(--brand-magenta)] hover:text-[var(--brand-magenta)] transition-colors bg-[var(--bg-surface)]"
                         >
                           {occ}
                         </Link>
@@ -383,7 +383,7 @@ export function Navbar() {
                 <select
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                  className="bg-white border border-[var(--border-hairline)] px-3 py-1 text-xs uppercase"
+                  className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] px-3 py-1 text-xs uppercase"
                 >
                   <option value="INR">INR ₹</option>
                   <option value="USD">USD $</option>
