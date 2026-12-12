@@ -193,7 +193,9 @@ export function ProductDetailClient({
                   </strong>
                 </span>
                 <span className="text-[var(--brand-magenta)] font-medium">
-                  {activeVariant?.stockCount <= 5
+                  {!activeVariant?.stockCount
+                    ? 'Sold out'
+                    : activeVariant.stockCount <= 5
                     ? `Only ${activeVariant.stockCount} left`
                     : 'In stock, ready to ship'}
                 </span>
@@ -249,10 +251,11 @@ export function ProductDetailClient({
               <button
                 type="button"
                 onClick={() => addToCart(product.id, activeVariant.id, quantity)}
-                className="flex-1 bg-[var(--brand-magenta)] hover:bg-[var(--brand-magenta-deep)] text-white py-4 px-6 text-xs tracking-[0.24em] uppercase font-semibold inline-flex items-center justify-center gap-2 shadow-[var(--shadow-magenta)] transition-all cursor-pointer"
+                disabled={!activeVariant?.stockCount}
+                className="disabled:opacity-60 disabled:pointer-events-none flex-1 bg-[var(--brand-magenta)] hover:bg-[var(--brand-magenta-deep)] text-white py-4 px-6 text-xs tracking-[0.24em] uppercase font-semibold inline-flex items-center justify-center gap-2 shadow-[var(--shadow-magenta)] transition-all cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
-                Add To Atelier Bag
+                {activeVariant?.stockCount ? 'Add To Atelier Bag' : 'Sold Out'}
               </button>
 
               <button

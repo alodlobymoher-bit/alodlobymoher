@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, Instagram, Mail, Phone } from 'lucide-react';
 import { AloDloLogo } from '@/components/brand/AloDloLogo';
+import { postJson } from '@/lib/client/postJson';
 import { SITE_CONFIG } from '@/lib/env';
 import { useStore } from '@/context/StoreContext';
 
@@ -15,9 +16,13 @@ export function Footer() {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
-    showToast('Welcome to Club ALO DLO — Enjoy 10% off with code ALODLO10');
+    postJson('/api/newsletter', { email })
+      .then(() => {
+        setSubscribed(true);
+        setEmail('');
+        showToast('Welcome to Club ALO DLO — Enjoy 10% off with code ALODLO10');
+      })
+      .catch((error: Error) => showToast(error.message));
   };
 
   return (

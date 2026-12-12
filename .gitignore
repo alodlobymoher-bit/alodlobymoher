@@ -26,3 +26,7 @@ next-env.d.ts
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Never commit env files
+.env
+.env.local

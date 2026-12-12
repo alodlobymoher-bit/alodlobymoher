@@ -102,10 +102,11 @@ export function ProductCard({ product }: ProductCardProps) {
           <button
             type="button"
             onClick={() => addToCart(product.id, activeVariant.id, 1)}
-            className="flex-1 bg-[var(--bg-obsidian)] hover:bg-[var(--brand-magenta)] text-white py-2.5 px-3 text-[10px] tracking-[0.2em] uppercase font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            disabled={!activeVariant?.stockCount}
+            className="disabled:opacity-60 disabled:pointer-events-none flex-1 bg-[var(--bg-obsidian)] hover:bg-[var(--brand-magenta)] text-white py-2.5 px-3 text-[10px] tracking-[0.2em] uppercase font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
-            Add to Bag
+            {activeVariant?.stockCount ? 'Add to Bag' : 'Sold Out'}
           </button>
           <button
             type="button"

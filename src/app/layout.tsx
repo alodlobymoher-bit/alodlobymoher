@@ -1,13 +1,6 @@
 import type { Metadata } from 'next';
 import { DM_Sans, Playfair_Display, Tenor_Sans } from 'next/font/google';
 import './globals.css';
-import { StoreProvider } from '@/context/StoreContext';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { CartDrawer } from '@/components/overlays/CartDrawer';
-import { QuickViewModal } from '@/components/overlays/QuickViewModal';
-import { SearchModal } from '@/components/overlays/SearchModal';
-import { ToastNotification } from '@/components/overlays/ToastNotification';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -48,15 +41,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${dmSans.variable} ${tenorSans.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-[var(--bg-ivory)] text-[var(--ink-primary)] antialiased">
-        <StoreProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <QuickViewModal />
-          <SearchModal />
-          <ToastNotification />
-        </StoreProvider>
+        {children}
       </body>
     </html>
   );

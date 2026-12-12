@@ -152,12 +152,7 @@ export function ShopCatalogClient({ products, categories }: ShopCatalogClientPro
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Category Tabs */}
             <div className="flex flex-wrap items-center gap-2">
-              {[
-                { key: 'all', label: 'All' },
-                { key: 'clothing', label: 'Clothing' },
-                { key: 'jewellery', label: 'Jewellery' },
-                { key: 'bags', label: 'Bags' },
-              ].map((tab) => (
+              {[{ key: 'all', label: 'All' }, ...categories.map((c) => ({ key: c.slug, label: c.name }))].map((tab) => (
                 <button
                   key={tab.key}
                   type="button"

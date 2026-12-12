@@ -4,22 +4,30 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack -p 3002",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start -p 3002",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postinstall": "prisma generate",
+    "db:migrate": "node --env-file=.env node_modules/prisma/build/index.js migrate deploy",
+    "db:seed": "node --env-file=.env --experimental-strip-types prisma/seed.mts"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "lucide-react": "^0.511.0",
     "next": "^15.3.3",
+    "nodemailer": "^10.6.6",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "server-only": "^0.0.1",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.7",
     "@types/node": "^22.15.18",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
+    "prisma": "^6.19.3",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3"
   }

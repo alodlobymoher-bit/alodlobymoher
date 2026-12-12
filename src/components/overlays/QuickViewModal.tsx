@@ -195,10 +195,11 @@ export function QuickViewModal() {
                   addToCart(quickViewProduct.id, activeVariant.id, 1);
                   closeQuickView();
                 }}
-                className="flex-1 bg-[var(--bg-obsidian)] hover:bg-[var(--brand-magenta)] text-white py-3.5 px-6 text-xs tracking-[0.22em] uppercase font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                disabled={!activeVariant?.stockCount}
+                className="disabled:opacity-60 disabled:pointer-events-none flex-1 bg-[var(--bg-obsidian)] hover:bg-[var(--brand-magenta)] text-white py-3.5 px-6 text-xs tracking-[0.22em] uppercase font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
-                Add to Bag
+                {activeVariant?.stockCount ? 'Add to Bag' : 'Sold Out'}
               </button>
               <button
                 type="button"

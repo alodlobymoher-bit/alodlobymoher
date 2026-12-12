@@ -1,4 +1,5 @@
-export type CategorySlug = 'clothing' | 'jewellery' | 'bags';
+/** Categories are managed in the admin panel, so any slug is valid. */
+export type CategorySlug = string;
 
 export type CollectionBadge = 'NEW DROP' | 'BESTSELLER' | 'LIMITED' | 'SIGNATURE' | 'ANTI-TARNISH';
 

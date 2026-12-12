@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { PRODUCT_FIXTURES } from '@/lib/fixtures/catalog';
+import { useCatalog } from '@/lib/client/useCatalog';
 import { useStore } from '@/context/StoreContext';
 import { formatPrice } from '@/lib/format';
 
@@ -21,21 +21,24 @@ export function SearchModal() {
   const { isSearchOpen, closeSearch, currency } = useStore();
   const [query, setQuery] = useState('');
 
+  const products = useCatalog(isSearchOpen);
+
   useEffect(() => {
     if (!isSearchOpen) setQuery('');
   }, [isSearchOpen]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return PRODUCT_FIXTURES.slice(0, 4);
-    return PRODUCT_FIXTURES.filter(
+    const list = products ?? [];
+    if (!q) return list.slice(0, 4);
+    return list.filter(
       (p) =>
         p.title.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
         p.categorySlug.toLowerCase().includes(q) ||
         p.collectionTags.some((t) => t.toLowerCase().includes(q))
     );
-  }, [query]);
+  }, [query, products]);
 
   if (!isSearchOpen) return null;
 
@@ -105,7 +108,9 @@ export function SearchModal() {
             </Link>
           </div>
 
-          {results.length === 0 ? (
+          {products === null ? (
+            <p className="py-8 text-center text-sm text-[var(--ink-secondary)]">Searching the atelier…</p>
+          ) : results.length === 0 ? (
             <p className="py-8 text-center text-sm text-[var(--ink-secondary)]">
               No pieces matched &ldquo;{query}&rdquo;. Try searching &ldquo;Pearl&rdquo;, &ldquo;Tote&rdquo;, or &ldquo;Co-ord&rdquo;.
             </p>
