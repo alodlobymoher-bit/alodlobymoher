@@ -18,8 +18,16 @@ function loadScript(): Promise<void> {
   });
 }
 
-/** Resolves once the payment is verified, or when the customer closes the window. */
-export async function payWithRazorpay(payment: PaymentRequest, token: string): Promise<'paid' | 'dismissed'> {
+/**
+ * Resolves once the payment is verified, or when the customer closes the window.
+ * `onConfirming` fires as soon as Razorpay reports success, before our server has checked it,
+ * so the page can say the payment went through instead of looking unpaid while it waits.
+ */
+export async function payWithRazorpay(
+  payment: PaymentRequest,
+  token: string,
+  onConfirming?: () => void
+): Promise<'paid' | 'dismissed'> {
   await loadScript();
   return new Promise((resolve, reject) => {
     new window.Razorpay!({
@@ -32,6 +40,7 @@ export async function payWithRazorpay(payment: PaymentRequest, token: string): P
       theme: { color: '#E6007A' },
       modal: { ondismiss: () => resolve('dismissed') },
       handler: (response: Record<string, string>) => {
+        onConfirming?.();
         postJson('/api/checkout/verify', { token, ...response })
           .then(() => resolve('paid'))
           .catch(reject);

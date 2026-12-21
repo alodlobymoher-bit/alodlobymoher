@@ -27,7 +27,7 @@ export function CheckoutClient() {
   const { summary, coupon, couponError, loading } = useCartSummary();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [placed, setPlaced] = useState(false);
+  const [placed, setPlaced] = useState<'' | 'placing' | 'confirming'>('');
 
   // A retry of the same bag reuses the key, so a lost response never creates a second order.
   const cartSignature = JSON.stringify([cart, coupon?.code]);
@@ -48,10 +48,10 @@ export function CheckoutClient() {
         includeSignatureBag: giftOptions.includeSignatureBag,
         giftNote: giftOptions.giftNote,
       });
-      setPlaced(true);
+      setPlaced('placing');
       clearCart();
       // If payment is closed or fails, the order page offers it again.
-      if (payment) await payWithRazorpay(payment, token).catch(() => {});
+      if (payment) await payWithRazorpay(payment, token, () => setPlaced('confirming')).catch(() => {});
       router.push(`/order/${token}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong.');
@@ -59,6 +59,7 @@ export function CheckoutClient() {
     }
   };
 
+  if (placed === 'confirming') return <Notice>Payment received — confirming your order…</Notice>;
   if (placed) return <Notice>Placing your order…</Notice>;
   if (loading && totalCartCount > 0) return <Notice>Opening your bag…</Notice>;
   if (!summary.lines.length) {
