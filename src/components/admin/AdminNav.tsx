@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { FolderTree, KeyRound, LayoutDashboard, LogOut, Package, ShoppingBag, Users } from 'lucide-react';
+import { FolderTree, KeyRound, LayoutDashboard, LogOut, Package, Settings, ShoppingBag, Users } from 'lucide-react';
 import { api } from './api';
 
 const ITEMS = [
@@ -11,6 +11,7 @@ const ITEMS = [
   { href: '/admin/products', label: 'Products', icon: Package },
   { href: '/admin/categories', label: 'Categories', icon: FolderTree },
   { href: '/admin/customers', label: 'Customers', icon: Users },
+  { href: '/admin/settings', label: 'Store settings', icon: Settings },
   { href: '/admin/account', label: 'Account', icon: KeyRound },
 ];
 

@@ -103,6 +103,13 @@ export function CheckoutClient() {
           {busy ? 'Placing order…' : `Place order · ${formatPrice(summary.totalInr)}`}
         </button>
         <p className="text-xs text-[var(--ink-muted)]">We currently ship within India. You are charged in Indian rupees.</p>
+        <p className="text-xs text-[var(--ink-muted)]">
+          By placing your order you agree to our{' '}
+          <Link href="/policies/terms" className="underline hover:text-[var(--brand-magenta)]">Terms</Link>,{' '}
+          <Link href="/policies/shipping" className="underline hover:text-[var(--brand-magenta)]">Shipping</Link> and{' '}
+          <Link href="/policies/returns" className="underline hover:text-[var(--brand-magenta)]">Returns</Link> policies, and our{' '}
+          <Link href="/policies/privacy" className="underline hover:text-[var(--brand-magenta)]">Privacy Policy</Link>.
+        </p>
       </form>
 
       <aside className="lg:col-span-5 bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 space-y-4">

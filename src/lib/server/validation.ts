@@ -146,3 +146,27 @@ export const customerUpdateSchema = z.object({
   phone: text(20),
   notes: text(2000),
 });
+
+export const storeSettingsSchema = z.object({
+  businessName: required(100),
+  supportEmail: z.union([z.literal(''), email]),
+  supportPhone: z
+    .string()
+    .trim()
+    .max(30)
+    .regex(/^$|^[+]?[\d\s()-]{8,20}$/, 'Enter a valid phone number.'),
+  whatsappNumber: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/[\s+()-]/g, ''))
+    .pipe(z.string().regex(/^$|^\d{10,15}$/, 'Use digits with the country code, e.g. 919811024680.')),
+  address: text(300),
+  businessHours: text(100),
+  instagramHandle: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/^@/, ''))
+    .pipe(z.string().regex(/^[\w.]{0,30}$/, 'Use the handle only, e.g. alodlo.atelier.')),
+  locationLine: text(80),
+  grievanceOfficer: text(100),
+});

@@ -28,6 +28,7 @@ export async function POST(req: NextRequest) {
   if ((event.event === 'payment.captured' || event.event === 'order.paid') && payment?.order_id) {
     const order = await db.order.findUnique({ where: { razorpayOrderId: payment.order_id } });
     if (order && payment.amount === order.totalInr * 100) await markPaid(order.id, payment.id ?? null, 'razorpay');
+    else if (order) console.warn(`Razorpay ${event.event} amount ${payment.amount} does not match order ${order.id}; ignored.`);
   }
 
   if (event.event === 'refund.processed' && refund?.payment_id) {

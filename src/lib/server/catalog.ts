@@ -1,16 +1,19 @@
-import 'server-only';
-import type { Prisma } from '@prisma/client';
-import { unstable_cache } from 'next/cache';
-import type { CategoryInfo, CollectionBadge, Product } from '@/types/store';
-import { db } from './db';
+import "server-only";
+import type { Prisma } from "@prisma/client";
+import { unstable_cache } from "next/cache";
+import type { CategoryInfo, CollectionBadge, Product } from "@/types/store";
+import { db } from "./db";
+import { shareInFlight } from "./shareInFlight";
 
 const include = {
   category: { select: { slug: true } },
-  images: { orderBy: { sortOrder: 'asc' } },
-  variants: { orderBy: { sortOrder: 'asc' } },
+  images: { orderBy: { sortOrder: "asc" } },
+  variants: { orderBy: { sortOrder: "asc" } },
 } satisfies Prisma.ProductInclude;
 
-function toProduct(row: Prisma.ProductGetPayload<{ include: typeof include }>): Product {
+function toProduct(
+  row: Prisma.ProductGetPayload<{ include: typeof include }>,
+): Product {
   return {
     id: row.id,
     slug: row.slug,
@@ -61,31 +64,36 @@ function toProduct(row: Prisma.ProductGetPayload<{ include: typeof include }>): 
  * The whole public catalog, cached until an admin change or a stock change invalidates the
  * 'catalog' tag. Visitors are served from cache, so the database can stay asleep.
  */
-export const getCatalog = unstable_cache(
-  async (): Promise<{ products: Product[]; categories: CategoryInfo[] }> => {
-    const [products, categories] = await Promise.all([
-      db.product.findMany({
-        where: { status: 'ACTIVE', category: { isActive: true } },
-        include,
-        orderBy: { createdAt: 'desc' },
-      }),
-      db.category.findMany({ where: { isActive: true }, orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }] }),
-    ]);
-    const mapped = products.map(toProduct);
-    return {
-      products: mapped,
-      categories: categories.map((c) => ({
-        id: c.id,
-        slug: c.slug,
-        name: c.name,
-        kicker: c.kicker,
-        headline: c.headline,
-        description: c.description,
-        heroImage: c.heroImage || '/images/atelier-packaging.jpg',
-        itemCountLabel: `${mapped.filter((p) => p.categorySlug === c.slug).length} ${c.countNoun}`,
-      })),
-    };
-  },
-  ['public-catalog-v1'],
-  { tags: ['catalog'], revalidate: 3600 }
+export const getCatalog = shareInFlight(
+  unstable_cache(
+    async (): Promise<{ products: Product[]; categories: CategoryInfo[] }> => {
+      const [products, categories] = await Promise.all([
+        db.product.findMany({
+          where: { status: "ACTIVE", category: { isActive: true } },
+          include,
+          orderBy: { createdAt: "desc" },
+        }),
+        db.category.findMany({
+          where: { isActive: true },
+          orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+        }),
+      ]);
+      const mapped = products.map(toProduct);
+      return {
+        products: mapped,
+        categories: categories.map((c) => ({
+          id: c.id,
+          slug: c.slug,
+          name: c.name,
+          kicker: c.kicker,
+          headline: c.headline,
+          description: c.description,
+          heroImage: c.heroImage || "/images/atelier-packaging.jpg",
+          itemCountLabel: `${mapped.filter((p) => p.categorySlug === c.slug).length} ${c.countNoun}`,
+        })),
+      };
+    },
+    ["public-catalog-v1"],
+    { tags: ["catalog"], revalidate: 86_400 },
+  ),
 );

@@ -250,3 +250,18 @@ model Subscriber {
   email     String   @id
   createdAt DateTime @default(now())
 }
+
+/** A single row (id "store"): contact and business details the admin edits under Store settings. */
+model StoreSettings {
+  id               String   @id @default("store")
+  businessName     String   @default("")
+  supportEmail     String   @default("")
+  supportPhone     String   @default("")
+  whatsappNumber   String   @default("")
+  address          String   @default("")
+  businessHours    String   @default("")
+  instagramHandle  String   @default("")
+  locationLine     String   @default("")
+  grievanceOfficer String   @default("")
+  updatedAt        DateTime @updatedAt
+}

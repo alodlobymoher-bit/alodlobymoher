@@ -5,13 +5,15 @@ import { QuickViewModal } from '@/components/overlays/QuickViewModal';
 import { SearchModal } from '@/components/overlays/SearchModal';
 import { ToastNotification } from '@/components/overlays/ToastNotification';
 import { StoreProvider } from '@/context/StoreContext';
+import { getStoreSettings } from '@/lib/server/settings';
 
-export default function StoreLayout({ children }: { children: React.ReactNode }) {
+export default async function StoreLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getStoreSettings();
   return (
     <StoreProvider>
       <Navbar />
       <main className="flex-1">{children}</main>
-      <Footer />
+      <Footer settings={settings} />
       <CartDrawer />
       <QuickViewModal />
       <SearchModal />
